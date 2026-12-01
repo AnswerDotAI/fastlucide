@@ -18,20 +18,26 @@ dependencies = ['fastcore', 'python-fasthtml']
 Repository = "https://github.com/AnswerDotAI/fastlucide"
 Documentation = "https://AnswerDotAI.github.io/fastlucide"
 
-[project.entry-points.nbdev]
-fastlucide = "fastlucide._modidx:d"
 
+[project.entry-points.fastship]
+fastlucide = "fastlucide._modidx:d"
 [tool.setuptools.dynamic]
 version = {attr = "fastlucide.__version__"}
 
 [tool.setuptools.packages.find]
 include = ["fastlucide"]
 
-[tool.nbdev]
-to_meta = ["export"]
-allowed_metadata_keys = ['solveit']
-allowed_cell_metadata_keys = ['solveit_ai']
-custom_sidebar = false
-
 [tool.chkstyle]
 skip_paths = ["_modidx.py"]
+
+[tool.fastship]
+to-meta = ["export"]
+allowed-metadata-keys = ['solveit']
+allowed-cell-metadata-keys = ['solveit_ai']
+math = "dollars"
+title = "fastlucide"
+site-url = "https://AnswerDotAI.github.io/fastlucide"
+description = "Lucide icons for FastHTML"
+open-graph = true
+twitter-card = true
+toc = true
