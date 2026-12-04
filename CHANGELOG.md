@@ -2,6 +2,12 @@
 
 <!-- do not remove -->
 
+## 0.0.8
+
+### Bugs Squashed
+
+- Ship bundled `_icons.json` via `importlib.resources`, fix star-import on `fastlucide.icons`, and migrate to `fastship` (requires Python >=3.11)
+
 ## 0.0.7
 
 ### New Features
