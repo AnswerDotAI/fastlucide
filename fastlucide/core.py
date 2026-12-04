@@ -1,4 +1,4 @@
-"""Fill in a module description here
+"""FastHTML wrappers, SVG sprite sheets, and transforms for Lucide icons
 
 Docs: https://AnswerDotAI.github.io/fastlucide/core.md"""
 
@@ -14,13 +14,12 @@ from fasthtml.common import *
 from fasthtml.svg import *
 from json import loads
 from copy import deepcopy
-import pathlib
+import importlib.resources
 
 # %% #39636a5e
 def read_icons():
-    path = pathlib.Path(__file__).parent
-    fpath = path/'_icons.py'
-    return loads(fpath.read_text())
+    "Read bundled Lucide icon definitions from `_icons.json`."
+    return loads((importlib.resources.files('fastlucide')/'_icons.json').read_text(encoding='utf-8'))
 
 # %% #bafeb409
 def sz_attrs(sz, vbox=24):
@@ -52,11 +51,8 @@ def sprites(
 # %% #402a5f79
 def _style_str(stroke=None, fill=None, stroke_width=None):
     "Build CSS style string from stroke/fill/stroke-width"
-    styles = []
-    if stroke: styles.append(f'stroke: {stroke}')
-    if fill: styles.append(f'fill: {fill}')
-    if stroke_width: styles.append(f'stroke-width: {stroke_width}')
-    return '; '.join(styles) if styles else None
+    styles = [f'{k}: {v}' for k,v in (('stroke', stroke), ('fill', fill), ('stroke-width', stroke_width)) if v]
+    return '; '.join(styles) or None
 
 # %% #95d7f84b
 class Icon:
@@ -98,7 +94,7 @@ def _with_trans(self:Icon, t):
 @patch
 def rotate(self:Icon, a, cx=0, cy=0):
     "Rotates the element by a degrees, optionally around point (cx, cy)."
-    return self._with_trans(f'rotate({a})' if not cx else f'rotate({a},{cx},{cy})')
+    return self._with_trans(f'rotate({a})' if not (cx or cy) else f'rotate({a},{cx},{cy})')
 
 # %% #08067ba4
 @patch
@@ -161,5 +157,4 @@ class SvgSprites:
         attrs = self.attrs | kw
         return Icon(nm, self.pre, vbox=self.vbox, sz=sz, cls = f"{self.cls} {cls}", **attrs)
 
-    def __ft__(self):
-        return SvgStyle(cls=self.cls),sprites(self.icons, self.nms, self.pre)
+    def __ft__(self): return SvgStyle(cls=self.cls),sprites(self.icons, self.nms, self.pre)

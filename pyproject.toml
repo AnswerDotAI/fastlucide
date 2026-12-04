@@ -27,6 +27,9 @@ version = {attr = "fastlucide.__version__"}
 [tool.setuptools.packages.find]
 include = ["fastlucide"]
 
+[tool.setuptools.package-data]
+fastlucide = ["_icons.json"]
+
 [tool.chkstyle]
 skip_paths = ["_modidx.py"]
 

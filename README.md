@@ -71,8 +71,7 @@ You can now call `Air_vent` and `Apple` as functions -- be sure to also include 
 
 ```python
 vent = Air_vent(stroke='green')
-show(vent, Apple(sz=48, fill='red'), vent,
-     spritesheet)
+show(vent, Apple(sz=48, fill='red'), vent, spritesheet)
 ```
 
 <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" height="24px" width="24px" class="lucide-icon "><use href="#air-vent" style="stroke: green"></use></svg><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" height="48px" width="48px" class="lucide-icon "><use href="#apple" style="fill: red"></use></svg><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" height="24px" width="24px" class="lucide-icon "><use href="#air-vent" style="stroke: green"></use></svg><style>.lucide-icon { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }</style>
