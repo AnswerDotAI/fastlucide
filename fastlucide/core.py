@@ -48,12 +48,6 @@ def sprites(
     syms = [symbol(icons, nm, pre) for nm in nms]
     return Svg(Defs(*syms), style="display: none")
 
-# %% #402a5f79
-def _style_str(stroke=None, fill=None, stroke_width=None):
-    "Build CSS style string from stroke/fill/stroke-width"
-    styles = [f'{k}: {v}' for k,v in (('stroke', stroke), ('fill', fill), ('stroke-width', stroke_width)) if v]
-    return '; '.join(styles) or None
-
 # %% #95d7f84b
 class Icon:
     def __init__(
@@ -72,8 +66,8 @@ class Icon:
         "A `use` element in an `svg` element refering to `nm`"
         store_attr()
         self.attrs = sz_attrs(self.sz, self.vbox) | attrs
-        style = _style_str(stroke, fill, stroke_width)
-        self.uses = [Use(href=f"#{pre}{nm}", style=style, transform=trans)]
+        style = {'stroke': stroke, 'fill': fill, 'stroke-width': stroke_width}
+        self.uses = [Use(href=f"#{pre}{nm}", style={k:v for k,v in style.items() if v is not None}, transform=trans)]
     
     def __ft__(self): return Svg(*self.uses, cls=self.cls, **self.attrs)
 
@@ -153,8 +147,6 @@ class SvgSprites:
 
     def __call__(self, nm, sz=None, cls="", **kw):
         self.nms.add(nm)
-        if not sz: sz=self.sz
-        attrs = self.attrs | kw
-        return Icon(nm, self.pre, vbox=self.vbox, sz=sz, cls = f"{self.cls} {cls}", **attrs)
+        return Icon(nm, self.pre, vbox=self.vbox, sz=sz or self.sz, cls=f"{self.cls} {cls}", **(self.attrs | kw))
 
     def __ft__(self): return SvgStyle(cls=self.cls),sprites(self.icons, self.nms, self.pre)

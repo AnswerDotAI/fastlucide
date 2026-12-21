@@ -12,4 +12,4 @@ def __getattr__(nm):
     spritesheet.nms.add(nm)
     return partial(spritesheet, nm)
 
-def __dir__(): return [(o[0].upper()+o[1:]).replace('-','_') for o in spritesheet.icons]
+def __dir__(): return [o.capitalize().replace('-','_') for o in spritesheet.icons]
