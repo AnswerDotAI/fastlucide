@@ -2,6 +2,13 @@
 
 <!-- do not remove -->
 
+## 0.0.9
+
+### Bug Fixes
+
+- Preserve zero-valued icon styles ([#7](https://github.com/AnswerDotAI/fastlucide/pull/7)), thanks to [@jph00](https://github.com/jph00)
+
+
 ## 0.0.8
 
 ### Bugs Squashed
@@ -47,4 +54,3 @@
 ## 0.0.1
 
 - init version
-
