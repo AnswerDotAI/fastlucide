@@ -63,11 +63,11 @@ class Icon:
         trans=None, # SVG transform attribute
         **attrs # additional attrs for svg
     ):
-        "A `use` element in an `svg` element refering to `nm`"
+        "A `use` element in an `svg` element referring to `nm`"
         store_attr()
-        self.attrs = sz_attrs(self.sz, self.vbox) | attrs
+        self.attrs = sz_attrs(sz, vbox) | attrs
         style = {'stroke': stroke, 'fill': fill, 'stroke-width': stroke_width}
-        self.uses = [Use(href=f"#{pre}{nm}", style={k:v for k,v in style.items() if v is not None}, transform=trans)]
+        self.uses = [Use(href=f"#{pre}{nm}", style=filter_values(style, is_not(None)), transform=trans)]
     
     def __ft__(self): return Svg(*self.uses, cls=self.cls, **self.attrs)
 
